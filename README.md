@@ -19,9 +19,7 @@
 ---
 
 ### Git
-- [Mac에서 Git 설치 확인 & 기본 설정](Git/mac-git-setup.md) `2026-12-17`
-- [터미널 위치 실수 & code 명령어 오류](Git/terminal-path-mistakes.md) `2026-12-17`
-- [GitHub 프로필 README 만들기](Git/github-profile-readme.md) `2026-12-17`
+-
 
 ### Python
 - 

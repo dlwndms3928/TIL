@@ -7,4 +7,5 @@
 - 작성 형식: **배운 것 → 문제 & 해결**
 
 ## 📂 Categories
-- [Git 명령어 정리](Git/git-commands.md)
+- **Git**
+  - [Git 명령어 정리](Git/git-commands.md)

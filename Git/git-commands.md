@@ -12,17 +12,6 @@
 
 - 경로: `.` 현재 / `..` 상위 / `~` 홈 / `/` 루트
 
-## git pull 방식 (나와 원격이 갈라졌을 때)
-| 방식 | 명령어 | 결과 |
-|---|---|---|
-| Merge | `git pull --no-rebase` | Merge Commit 생성, 갈라진 이력 유지 |
-| Rebase | `git pull --rebase` | 내 커밋을 원격 뒤에 다시 붙임, 이력 한 줄 |
-| FF-only | `git pull --ff-only` | 갈라지면 pull 중단 (가장 안전) |
-
-```bash
-git config --global pull.rebase false   # Merge로 설정
-```
-
 ## 작업 흐름 & 기본 명령
 ```
 Working Directory --add--> Staging Area --commit--> Local Repo --push--> GitHub

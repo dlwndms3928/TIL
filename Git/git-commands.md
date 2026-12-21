@@ -75,6 +75,76 @@ git branch -d feature
 
 - 충돌: `<<<<<<< HEAD` ~ `>>>>>>> feature` 표시 정리 → `add` → `commit`
 
+## 원격 저장소: remote / push / pull / fetch
+- `origin` = 원격 저장소 URL의 기본 별명
+
+| 명령어 | 의미 |
+|---|---|
+| `git remote add origin <URL>` | 원격 저장소 등록 |
+| `git remote -v` | 등록된 원격 확인 |
+| `git push` | 로컬 → 원격 업로드 (원격에 새 커밋 있으면 실패) |
+| `git fetch` | 원격 → 로컬로 가져오기만 (merge ❌, 안전) |
+| `git pull` | `fetch` + `merge` 한 번에 (충돌 가능) |
+| `git pull --rebase` | 내 커밋을 원격 위에 다시 쌓음 (이력 한 줄) |
+
+- 추적 브랜치(Upstream): 로컬 브랜치가 기본으로 바라보는 원격 브랜치
+
+```bash
+git push -u origin main                         # 첫 push + 추적 설정
+git branch --set-upstream-to=origin/main main   # 추적만 설정
+git branch -vv                                  # 추적 정보 확인
+git fetch origin && git diff main origin/main   # 확인 후
+git merge origin/main                           # 직접 병합
+```
+
+## 병합 충돌 (Conflict)
+- 같은 파일의 **같은 줄**을 양쪽에서 다르게 고치면 발생 (에러 ❌, Git이 판단을 넘긴 것)
+
+```
+<<<<<<< HEAD
+현재 브랜치 내용
+=======
+병합하려는 브랜치 내용
+>>>>>>> feature
+```
+
+- 해결: `git status`(both modified) → 마커 지우고 내용 정리 → `git add` → `git commit`
+- 포기: `git merge --abort`
+
+| rebase 중 충돌 | 의미 |
+|---|---|
+| `git rebase --continue` | 해결 후(`add`) 계속 진행 |
+| `git rebase --skip` | 현재 커밋 건너뜀 (주의) |
+| `git rebase --abort` | rebase 전체 취소 |
+
+- 예방: 작게 자주 커밋·병합, main 자주 pull, 기능별 파일 분리
+
+## Pull Request & 코드 리뷰
+- 흐름: 기능 브랜치 → push → PR 생성 → 리뷰 → 수정 커밋 → Approve → 머지 → 브랜치 삭제
+- PR 본문: **Why**(변경 이유) / **What**(변경 내용) / **How to test**(테스트 방법)
+- 수정 요청 받으면 같은 브랜치에 커밋 + push → PR에 자동 반영
+
+| 리뷰 액션 | 의미 |
+|---|---|
+| Comment | 의견·질문 (머지 차단 ❌) |
+| Approve | 승인, 머지 가능 |
+| Request changes | 머지 전 수정 필수 |
+
+- 좋은 코멘트: 구체적으로 + 대안 제시 + 사람 말고 코드에 집중, `nit:`(사소) / `blocking:`(필수)
+
+| 머지 방식 | 결과 |
+|---|---|
+| Merge commit | PR 커밋 전부 + 병합 커밋, 분기 흔적 남음 |
+| Squash and merge | PR 전체를 커밋 1개로 압축 |
+| Rebase and merge | 커밋을 main 위에 한 줄로 재배치 |
+
+```bash
+git branch -d feature/add-greeting   # 로컬 브랜치 정리
+git remote prune origin              # 원격에서 지워진 브랜치 정리
+```
+
+- Squash로 머지하면 `-d`가 거부될 수 있음 → 머지 확인 후 `-D`
+
 ## 🔥 문제 & 해결
 - **문제**: Mac은 Git이 이미 설치돼 있어 Windows 설치 과정을 따라가지 않았음
 - **해결**: 설치 옵션 = `git config`이므로 터미널에서 직접 설정

@@ -9,3 +9,5 @@
 ## 📂 Categories
 - **Git**
   - [Git 명령어 정리](Git/git-commands.md)
+- **AI Literacy**
+  - [AI 기초 개념 정리](AI-Literacy/ai-literacy.md)

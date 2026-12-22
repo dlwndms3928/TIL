@@ -11,3 +11,7 @@
   - [Git 명령어 정리](Git/git-commands.md)
 - **AI Literacy**
   - [AI 기초 개념 정리](AI-Literacy/ai-literacy.md)
+-**RAG**
+  - [RAG 정리]
+    - [langchain 문법](RAG/langchain_gram/day1)
+  

@@ -12,6 +12,7 @@
 - **AI Literacy**
   - [AI 기초 개념 정리](AI-Literacy/ai-literacy.md)
 - **RAG**
-  - [LangChain 기초 문법](RAG/langchain-basic.md)
+  - [Basic: LangChain 기초 문법](RAG/langchain-basic.md)
+  - [Prompt: LangChain 프롬프트](RAG/langchain-prompt.md)
 - **기초수학**
   - [벡터](Math/vector.md)

@@ -93,6 +93,8 @@ chain = prompt | llm | StrOutputParser()
 chain.invoke({"topic": "인공지능"})
 ```
 
+- 변수가 1개면 `chain.invoke("인공지능")`처럼 값만 넣어도 되지만, 딕셔너리로 넣는 것이 정석
+
 ## 체인 실행 방법
 - `invoke`: 1개 실행
 - `stream`: 실시간 출력

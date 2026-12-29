@@ -16,3 +16,4 @@
   - [Prompt: LangChain 프롬프트](RAG/langchain-prompt.md)
 - **기초수학**
   - [벡터](Math/vector.md)
+  - [행렬](Math/matrix.md)

@@ -17,3 +17,4 @@
 - **기초수학**
   - [벡터](Math/vector.md)
   - [행렬](Math/matrix.md)
+  - [텐서 shape 다루기](Math/tensor-shape.md)
